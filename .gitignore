@@ -1,0 +1,30 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Données et modèles régénérables (ancrés à la racine : src/data et src/models restent suivis)
+/data/raw/*
+/data/processed/*
+/data/stream/
+/models/*
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+!/models/.gitkeep
+
+# Artefacts d'exécution Spark et logs
+/logs/*
+!/logs/.gitkeep
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# Outils et système
+.vscode/
+.idea/
+.env
+Thumbs.db
+.DS_Store

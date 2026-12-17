@@ -1,0 +1,10 @@
+variable,importance
+hour,0.8657
+day_of_week,0.0749
+is_holiday,0.0161
+temp_imputed,0.0122
+is_weekend,0.0111
+day,0.0088
+month,0.0061
+weather_index,0.0026
+clouds_all_imputed,0.0024

@@ -1,0 +1,23 @@
+# Moteur de calcul et Machine Learning
+pyspark==4.0.5
+numpy==2.3.5
+pyarrow==26.0.1
+
+# Usages complémentaires (affichage, petites tables agrégées)
+pandas==2.2.3
+
+# Visualisation et interface
+matplotlib==3.10.3
+seaborn==0.13.2
+streamlit==1.52.2
+altair==6.4.0
+
+# Configuration
+PyYAML==6.0.5
+
+# Notebooks
+notebook==7.7.0
+ipykernel==7.4.0
+
+# Tests
+pytest==9.2.0

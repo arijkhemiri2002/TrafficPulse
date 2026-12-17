@@ -1,0 +1,10 @@
+modele,parametres,accuracy,precision,recall,f1,duree_s
+Référence : moyenne par heure,,0.8664,0.8506,0.8421,0.8430,
+Volume prédit + seuils,,0.8978,0.8852,0.8804,0.8818,
+Logistic Regression,"regParam=0.0, maxIter=200",0.8878,0.8708,0.8697,0.8687,5.6010
+Logistic Regression,"regParam=0.001, maxIter=200",0.8889,0.8719,0.8709,0.8699,1.6601
+Logistic Regression,"regParam=0.01, maxIter=200",0.8878,0.8710,0.8702,0.8692,1.0300
+Random Forest Classifier,"numTrees=100, maxDepth=10, featureSubsetStrategy=onethird, minInstancesPerNode=5",0.8701,0.8541,0.8514,0.8434,10.5691
+Random Forest Classifier,"numTrees=100, maxDepth=10, featureSubsetStrategy=0.7, minInstancesPerNode=5",0.8980,0.8840,0.8826,0.8821,12.8070
+Random Forest Classifier,"numTrees=100, maxDepth=15, featureSubsetStrategy=onethird, minInstancesPerNode=5",0.8984,0.8845,0.8830,0.8819,22.9343
+Random Forest Classifier,"numTrees=100, maxDepth=15, featureSubsetStrategy=0.7, minInstancesPerNode=5",0.8976,0.8840,0.8826,0.8817,29.0731

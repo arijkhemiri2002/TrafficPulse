@@ -1,0 +1,15 @@
+[server]
+# Application accessible uniquement depuis cette machine.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#257de0"
+textColor = "#191919"
+secondaryBackgroundColor = "#f4f6f9"

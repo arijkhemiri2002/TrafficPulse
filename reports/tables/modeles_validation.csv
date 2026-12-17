@@ -1,0 +1,13 @@
+modele,parametres,mae,rmse,r2,duree_s
+Référence : moyenne par heure,,308.2309,463.5604,0.9440,
+Linear Regression,regParam=0.0,295.1209,433.2042,0.9511,1.7885
+Linear Regression,regParam=1.0,295.1630,433.1110,0.9511,0.3036
+Linear Regression,regParam=10.0,295.6997,432.4359,0.9513,0.3013
+Random Forest,"numTrees=100, maxDepth=10, featureSubsetStrategy=onethird, minInstancesPerNode=5",357.0553,488.9974,0.9377,12.4876
+Random Forest,"numTrees=100, maxDepth=10, featureSubsetStrategy=0.7, minInstancesPerNode=5",252.4167,385.1126,0.9614,12.6219
+Random Forest,"numTrees=100, maxDepth=15, featureSubsetStrategy=onethird, minInstancesPerNode=5",283.3210,409.9100,0.9562,35.2623
+Random Forest,"numTrees=100, maxDepth=15, featureSubsetStrategy=0.7, minInstancesPerNode=5",241.8376,376.3317,0.9631,109.6565
+Gradient-Boosted Trees,"maxIter=100, maxDepth=5, stepSize=0.1, subsamplingRate=0.8, minInstancesPerNode=5",257.5050,385.0006,0.9614,56.2278
+Gradient-Boosted Trees,"maxIter=100, maxDepth=7, stepSize=0.1, subsamplingRate=0.8, minInstancesPerNode=5",269.7957,408.3203,0.9566,81.7315
+Gradient-Boosted Trees,"maxIter=200, maxDepth=5, stepSize=0.1, subsamplingRate=0.8, minInstancesPerNode=5",266.0952,399.1958,0.9585,60.5737
+Gradient-Boosted Trees,"maxIter=200, maxDepth=7, stepSize=0.1, subsamplingRate=0.8, minInstancesPerNode=5",279.9399,420.9459,0.9538,140.9558

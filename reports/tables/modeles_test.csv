@@ -1,0 +1,3 @@
+modele,mae,rmse,r2
+Référence : moyenne par heure,307.9559,487.3704,0.9393
+Random Forest,230.4362,395.3685,0.9600

@@ -1,0 +1,8 @@
+variable,correlation
+hour,0.3552
+day_of_week,-0.1445
+temp,0.1392
+clouds_all,0.0785
+rain_1h,-0.0134
+month,-0.0045
+snow_1h,-0.0021

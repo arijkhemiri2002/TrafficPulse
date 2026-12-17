@@ -1,0 +1,95 @@
+# Configuration centrale du projet. Les chemins sont relatifs à la racine.
+project:
+  name: TrafficPulse
+  seed: 42
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  models: models
+  stream: data/stream
+  reports: reports
+  figures: reports/figures
+  tables: reports/tables
+  logs: logs
+
+dataset:
+  # Archive officielle UCI (ID 492) : un ZIP contenant un CSV compressé en gzip.
+  url: https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip
+  filename: Metro_Interstate_Traffic_Volume.csv
+  # Empreinte SHA-256 du CSV décompressé, relevée sur l'archive officielle.
+  sha256: 749c90d720360a4215bb15345526073c079ba4cc95e3fa558796d083f85fce9e
+  expected_rows: 48204
+
+cleaning:
+  # Bornes physiques : hors de ces limites, la mesure est considérée comme manquante.
+  min_temp_k: 200.0
+  max_temp_k: 330.0
+  max_rain_mm: 300.0
+
+split:
+  # Découpage chronologique. Validation et test couvrent chacun une année
+  # complète, donc toutes les saisons et tous les jours fériés.
+  validation_start: "2016-10-01"
+  test_start: "2017-10-01"
+
+models:
+  # Critère de sélection, calculé sur la validation.
+  selection_metric: rmse
+  # Grilles volontairement petites : toutes les combinaisons sont entraînées.
+  candidates:
+    linear_regression:
+      regParam: [0.0, 1.0, 10.0]
+    random_forest:
+      numTrees: [100]
+      maxDepth: [10, 15]
+      featureSubsetStrategy: ["onethird", "0.7"]
+      minInstancesPerNode: [5]
+    gbt:
+      maxIter: [100, 200]
+      maxDepth: [5, 7]
+      stepSize: [0.1]
+      subsamplingRate: [0.8]
+      minInstancesPerNode: [5]
+
+congestion:
+  # Quantiles du volume, calculés sur le train uniquement :
+  # Faible <= médiane < Modérée <= 3e quartile < Élevée.
+  quantiles: [0.5, 0.75]
+  selection_metric: f1
+  candidates:
+    logistic_regression:
+      regParam: [0.0, 0.001, 0.01]
+      maxIter: [200]
+    random_forest_classifier:
+      numTrees: [100]
+      maxDepth: [10, 15]
+      featureSubsetStrategy: ["onethird", "0.7"]
+      minInstancesPerNode: [5]
+
+streaming:
+  # Semaine de la période de test, jamais vue à l'entraînement (4 juillet inclus).
+  start: "2018-07-01"
+  days: 7
+  # Chaque fichier déposé contient quelques heures d'observations.
+  hours_per_file: 6
+  interval_seconds: 3.0
+  # Retard toléré avant de clore une heure ou une fenêtre.
+  watermark: 2 hours
+  window: 6 hours
+  shuffle_partitions: 2
+
+spark:
+  app_name: TrafficPulse
+  master: "local[*]"
+  driver_memory: 4g
+  # La valeur par défaut (200) est surdimensionnée pour environ 48 000 lignes.
+  shuffle_partitions: 8
+  # Fuseau fixe : les dates locales du dataset ne sont jamais décalées
+  # par le fuseau ou les changements d'heure de la machine.
+  timezone: UTC
+  log_level: ERROR
+
+logging:
+  level: INFO
+  file: trafficpulse.log
